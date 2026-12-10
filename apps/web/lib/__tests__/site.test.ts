@@ -76,7 +76,7 @@ describe("navigation", () => {
     expect(NAV_LINKS.map((link) => link.external)).toEqual([true, true, false, true]);
     expect(PORTFOLIO_PROJECTS_URL).toBe(`${PORTFOLIO_URL}/projekte`);
     expect(PROJECT_PATH).toBe("/projects/netzradar");
-    expect(GITHUB_PROFILE_URL).toBe("https://github.com/mirkan-morgenfels-ai");
+    expect(GITHUB_PROFILE_URL).toBe("https://github.com/mirkandeniz-ai");
   });
 
   it("leads back to the website mirkandeniz.de", () => {
@@ -104,12 +104,12 @@ describe("navigation", () => {
 
 describe("repository links", () => {
   it("builds links into the public repository", () => {
-    expect(REPO_URL).toBe("https://github.com/mirkan-morgenfels-ai/netzradar");
-    expect(README_URL).toBe("https://github.com/mirkan-morgenfels-ai/netzradar#readme");
-    expect(RUNS_URL).toBe("https://github.com/mirkan-morgenfels-ai/netzradar/tree/main/docs/runs");
-    expect(LICENSE_URL).toBe("https://github.com/mirkan-morgenfels-ai/netzradar/blob/main/LICENSE");
+    expect(REPO_URL).toBe("https://github.com/mirkandeniz-ai/netzradar");
+    expect(README_URL).toBe("https://github.com/mirkandeniz-ai/netzradar#readme");
+    expect(RUNS_URL).toBe("https://github.com/mirkandeniz-ai/netzradar/tree/main/docs/runs");
+    expect(LICENSE_URL).toBe("https://github.com/mirkandeniz-ai/netzradar/blob/main/LICENSE");
     expect(repoUrl("services/k3-train/src/k3_train/synth.py")).toBe(
-      "https://github.com/mirkan-morgenfels-ai/netzradar/blob/main/services/k3-train/src/k3_train/synth.py",
+      "https://github.com/mirkandeniz-ai/netzradar/blob/main/services/k3-train/src/k3_train/synth.py",
     );
     expect(repoUrl("/LICENSE")).toBe(LICENSE_URL);
     expect(repoUrl("")).toBe(REPO_URL);

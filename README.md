@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mirkan-morgenfels-ai/netzradar/actions/workflows/ci.yml"><img src="https://github.com/mirkan-morgenfels-ai/netzradar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/mirkandeniz-ai/netzradar/actions/workflows/ci.yml"><img src="https://github.com/mirkandeniz-ai/netzradar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
 </p>
 
@@ -295,7 +295,7 @@ Voraussetzungen: Python 3.12 und [uv](https://docs.astral.sh/uv/). PyTorch 2.13 
 Linux und macOS mit make:
 
 ```bash
-git clone https://github.com/mirkan-morgenfels-ai/netzradar.git
+git clone https://github.com/mirkandeniz-ai/netzradar.git
 cd netzradar/services/k3-train
 uv sync --extra gnn
 make verify
@@ -313,7 +313,7 @@ make verify
 <br>
 
 ```powershell
-git clone https://github.com/mirkan-morgenfels-ai/netzradar.git
+git clone https://github.com/mirkandeniz-ai/netzradar.git
 cd netzradar\services\k3-train
 uv sync --extra gnn
 uv run --extra gnn k3-train verify
@@ -393,7 +393,7 @@ pytest (252 Tests), Vitest (275 Tests in 10 Dateien) und Playwright (31 Tests, d
 <summary><b>CI und Dependabot</b>: was bei jedem Push neu gerechnet wird</summary>
 <br>
 
-Die CI führt bei jedem Push auf `main` und jedem Pull Request drei Jobs auf `ubuntu-24.04` aus (Leserechte, ältere Läufe desselben Zweigs werden abgebrochen, Zeitlimits 15, 20 und 15 min): `web` mit install, typecheck, lint, test, build und E2E; `train` mit `uv sync --locked --extra gnn` (uv 0.12.23, `UV_LOCKED=1` für alle `uv run`, `K3_REQUIRE_GNN=1`), `make lint` (ruff check und ruff format --check), `make test`, `make verify` gegen die eingecheckten Dateien einschließlich der GNN-Läufe (ohne GNN-Runs in `metrics.json` rot) und danach `make data SYNTH=1`, `make baseline`, `make gnn` und `make export` als Durchlauf der Kommandozeile; `train-core` mit `uv sync --locked` ohne Extra und `uv run pytest`, damit ein versehentlicher Import von torch in den Kernmodulen auffällt (die GNN-Tests werden dort mit Grund übersprungen). Die CI trainiert dabei alle Verfahren einschließlich der GNN auf dem synthetischen Netz voll neu, nicht nur als Smoke-Test, und vergleicht metrics.json, nodes.json, edges.json und die jüngsten Laufprotokolle mit Toleranz 1e-4. Für die fünf Verfahren bis Datenvertrag 3 ist das bestätigt (erstmals am 07.10.2026, Lauf https://github.com/mirkan-morgenfels-ai/netzradar/actions/runs/37554990175). Das Gradient Boosting ist seit Datenvertrag 4 dabei und unter Linux mit dem CI-Lauf 39013585844 vom 17.10.2026 bestätigt (https://github.com/mirkan-morgenfels-ai/netzradar/actions/runs/39013585844), damit sind alle sechs Verfahren unter Windows und Linux reproduziert; macOS ist nicht geprüft. Der Job `train` dauerte bis Datenvertrag 3 rund 7 min (verify 186 s, gnn 178 s unter Linux); mit Gradient Boosting (Lauf 39013585844) rund 7,5 min, davon `make test` 48 s, `make verify` 198 s, `make baseline` 16 s und `make gnn` 177 s. Dependabot schlägt monatlich gruppierte Updates für npm, GitHub Actions und die Python-Pakete vor: npm-Majors getrennt von Minor- und Patch-Updates, damit ein Major-Sprung die übrigen Updates nicht blockiert, und die Numerik-Pakete (NetworkX, NumPy, pandas, scikit-learn, SciPy, threadpoolctl) getrennt von pytest und ruff, weil sie die Kennzahlen verschieben können; torch und PyTorch Geometric nur als Patch-Version, weil eine neue Minor-Version die Kennzahlen verschieben kann. TypeScript 7 schlägt Dependabot nicht vor, weil typescript-eslint es noch nicht unterstützt (Begründung in `CLAUDE.md`, Abschnitt „Stack“).
+Die CI führt bei jedem Push auf `main` und jedem Pull Request drei Jobs auf `ubuntu-24.04` aus (Leserechte, ältere Läufe desselben Zweigs werden abgebrochen, Zeitlimits 15, 20 und 15 min): `web` mit install, typecheck, lint, test, build und E2E; `train` mit `uv sync --locked --extra gnn` (uv 0.12.23, `UV_LOCKED=1` für alle `uv run`, `K3_REQUIRE_GNN=1`), `make lint` (ruff check und ruff format --check), `make test`, `make verify` gegen die eingecheckten Dateien einschließlich der GNN-Läufe (ohne GNN-Runs in `metrics.json` rot) und danach `make data SYNTH=1`, `make baseline`, `make gnn` und `make export` als Durchlauf der Kommandozeile; `train-core` mit `uv sync --locked` ohne Extra und `uv run pytest`, damit ein versehentlicher Import von torch in den Kernmodulen auffällt (die GNN-Tests werden dort mit Grund übersprungen). Die CI trainiert dabei alle Verfahren einschließlich der GNN auf dem synthetischen Netz voll neu, nicht nur als Smoke-Test, und vergleicht metrics.json, nodes.json, edges.json und die jüngsten Laufprotokolle mit Toleranz 1e-4. Für die fünf Verfahren bis Datenvertrag 3 ist das bestätigt (erstmals am 07.10.2026, Lauf https://github.com/mirkandeniz-ai/netzradar/actions/runs/37554990175). Das Gradient Boosting ist seit Datenvertrag 4 dabei und unter Linux mit dem CI-Lauf 39013585844 vom 17.10.2026 bestätigt (https://github.com/mirkandeniz-ai/netzradar/actions/runs/39013585844), damit sind alle sechs Verfahren unter Windows und Linux reproduziert; macOS ist nicht geprüft. Der Job `train` dauerte bis Datenvertrag 3 rund 7 min (verify 186 s, gnn 178 s unter Linux); mit Gradient Boosting (Lauf 39013585844) rund 7,5 min, davon `make test` 48 s, `make verify` 198 s, `make baseline` 16 s und `make gnn` 177 s. Dependabot schlägt monatlich gruppierte Updates für npm, GitHub Actions und die Python-Pakete vor: npm-Majors getrennt von Minor- und Patch-Updates, damit ein Major-Sprung die übrigen Updates nicht blockiert, und die Numerik-Pakete (NetworkX, NumPy, pandas, scikit-learn, SciPy, threadpoolctl) getrennt von pytest und ruff, weil sie die Kennzahlen verschieben können; torch und PyTorch Geometric nur als Patch-Version, weil eine neue Minor-Version die Kennzahlen verschieben kann. TypeScript 7 schlägt Dependabot nicht vor, weil typescript-eslint es noch nicht unterstützt (Begründung in `CLAUDE.md`, Abschnitt „Stack“).
 
 </details>
 
@@ -509,8 +509,8 @@ Alle Projekte, Werdegang und Kontakt stehen auf [mirkandeniz.de](https://mirkand
 
 | Projekt | Worum es geht | Links |
 |---|---|---|
-| **DepotDoktor** | Depot-Steuer- und Performance-Analyzer für Broker-CSV-Exporte. Die Auswertung läuft vollständig im Browser. | [Live-Demo](https://depotdoktor.mirkandeniz.de/projects/depotdoktor) · [Quellcode](https://github.com/mirkan-morgenfels-ai/depotdoktor) |
-| **KontoKlar** | Kategorisiert Bankumsätze aus CSV-Exporten und zeigt, wohin das Geld geht. | [Live-Demo](https://kontoklar.mirkandeniz.de/projects/kontoklar) · [Quellcode](https://github.com/mirkan-morgenfels-ai/kontoklar) |
+| **DepotDoktor** | Depot-Steuer- und Performance-Analyzer für Broker-CSV-Exporte. Die Auswertung läuft vollständig im Browser. | [Live-Demo](https://depotdoktor.mirkandeniz.de/projects/depotdoktor) · [Quellcode](https://github.com/mirkandeniz-ai/depotdoktor) |
+| **KontoKlar** | Kategorisiert Bankumsätze aus CSV-Exporten und zeigt, wohin das Geld geht. | [Live-Demo](https://kontoklar.mirkandeniz.de/projects/kontoklar) · [Quellcode](https://github.com/mirkandeniz-ai/kontoklar) |
 
 ## Lizenz
 
