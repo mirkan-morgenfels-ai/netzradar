@@ -58,7 +58,7 @@ export default function ImpressumPage() {
       <LegalSection title="Urheberrecht und Lizenz">
         <p>
           Der Quellcode des Projekts ist öffentlich unter{" "}
-          <ExternalLink href={REPO_URL}>github.com/mirkan-morgenfels-ai/netzradar</ExternalLink> verfügbar und steht unter
+          <ExternalLink href={REPO_URL}>github.com/mirkandeniz-ai/netzradar</ExternalLink> verfügbar und steht unter
           der <ExternalLink href={LICENSE_URL}>MIT-Lizenz</ExternalLink>. Texte und Gestaltung dieser Seite unterliegen dem
           deutschen Urheberrecht. Die verwendeten Datensätze unterliegen ihren eigenen Lizenzen und sind nicht Teil des
           Quellcodes. Ausgenommen sind die Exporte des eigenen synthetischen Netzes in data/k3/ (MIT-Lizenz). Genannte

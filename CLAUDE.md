@@ -293,8 +293,8 @@ Hinweise:
 
 ## Git und Deployment
 
-- Remote: https://github.com/mirkan-morgenfels-ai/netzradar, öffentlich seit 07.10.2026, Standardzweig `main`.
-- Commit-Autor „Mirkan Deniz Günkaya“ mit der GitHub-noreply-Adresse `324466065+mirkan-morgenfels-ai@users.noreply.github.com`. Ohne die noreply-Adresse blockiert Vercel das Deployment („commit email could not be matched“). Die repo-lokale Einrichtung steht in `CLAUDE.local.md`.
+- Remote: https://github.com/mirkandeniz-ai/netzradar (Konto bis 10.12.2026 `mirkan-morgenfels-ai`, umbenannt auf Wunsch des Autors; GitHub leitet die alten Repo-Adressen weiter, verlinkt wird nur noch der neue Name), öffentlich seit 07.10.2026, Standardzweig `main`.
+- Commit-Autor „Mirkan Deniz Günkaya“ mit der GitHub-noreply-Adresse `324466065+mirkandeniz-ai@users.noreply.github.com`. Ohne die noreply-Adresse blockiert Vercel das Deployment („commit email could not be matched“). Die repo-lokale Einrichtung steht in `CLAUDE.local.md`.
 - Commit-Stil: Conventional Commits auf Deutsch mit echten Umlauten, z. B. `feat(k3): …`, `fix(k3): …`, `test(k3): …`, `docs(readme): …`, `ci: …`, `chore: …`. Keine Verweise auf private Repos oder lokale Pfade in Commit-Nachrichten.
 - Branches `feat/<thema>` und `fix/<thema>`. `main` ist immer deploybar. Ein PR pro abgeschlossenem Schritt, CI muss grün sein, der Autor merged selbst. Commit und Push nur auf ausdrücklichen Wunsch.
 - Vercel: Root Directory `apps/web`, Framework Next.js, Produktions-URL https://netzradar.mirkandeniz.de (Domain im Vercel-Projekt, CNAME `netzradar` bei IONOS für mirkandeniz.de). `netzradar.vercel.app` bleibt als Vercel-Adresse bestehen und leitet über `next.config.ts` dauerhaft (308) auf die Subdomain weiter; Vorschau-Adressen von Vercel sind ausgenommen. Vercel deployt jeden Push auf `main`. Umgebungsvariablen sind nicht nötig; `NEXT_PUBLIC_SITE_URL` ist optional für `metadataBase`, Sitemap und `robots.txt` (leer bedeutet `https://netzradar.mirkandeniz.de`); zeigt sie auf die alte Adresse, entfällt deren Weiterleitung. Python läuft nicht auf Vercel.

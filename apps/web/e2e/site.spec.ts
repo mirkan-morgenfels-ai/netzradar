@@ -6,7 +6,7 @@ const LEGAL_PAGES = [
   { path: "/nutzungsbedingungen", heading: "Nutzungsbedingungen" },
 ];
 const LEGAL_UPDATED = "03.11.2026";
-const REPO_BASE = "https://github.com/mirkan-morgenfels-ai";
+const REPO_BASE = "https://github.com/mirkandeniz-ai";
 const NETZRADAR_REPO = `${REPO_BASE}/netzradar`;
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://netzradar.mirkandeniz.de").replace(/\/+$/, "");
 const LEGACY_HOST = "netzradar.vercel.app";
